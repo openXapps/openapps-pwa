@@ -1,10 +1,13 @@
+import { useLoaderData } from "react-router"
+
 import Disclaimer from "@/routes/landing/disclaimer"
 import AppCard from "@/components/AppCard"
 import useAppContext from "@/hooks/useAppContext"
-import { appModules } from "@/data/modules"
+import type { TAppModules } from "@/data/modules"
 
 export default function RootHome() {
   const { appContext, createTcCookie } = useAppContext()
+  const appModules = useLoaderData<TAppModules>()
 
   return (
     <>

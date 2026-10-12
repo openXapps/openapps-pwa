@@ -17,8 +17,8 @@ export default function useRouteContext() {
     routeContext.routeDispatch({ type: "SET_ROUTE_ID", payload: routeId })
   }
 
-  function getTitle(routeId: string): string {
-    return routes.find(v => v.routeId === routeId)?.routeTitle || ""
+  function getTitle(path: string): string {
+    return routes.find(v => v.path === path)?.title || ""
   }
 
   return {

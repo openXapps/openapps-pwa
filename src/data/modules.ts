@@ -1,4 +1,4 @@
-export type TAppModulesRecord = {
+export type TAppModulesSchema = {
   id: number
   moduleName: string
   moduleDesc: string
@@ -7,7 +7,7 @@ export type TAppModulesRecord = {
   order: number
 }
 
-export type TAppModules = TAppModulesRecord[]
+export type TAppModules = TAppModulesSchema[]
 
 export const appModules: TAppModules = [
   {
