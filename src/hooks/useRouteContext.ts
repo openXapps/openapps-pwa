@@ -11,14 +11,16 @@ export default function useRouteContext() {
 
   /**
    * Function to set routerContext to specified route
-   * @param routeId The router path value
+   * @param routeId The router path id
    */
-  function setRouteId(routeId: string): void {
+  function setRouteId(routeId: number): void {
     routeContext.routeDispatch({ type: "SET_ROUTE_ID", payload: routeId })
   }
 
-  function getTitle(path: string): string {
-    return routes.find(v => v.path === path)?.title || ""
+  // function getTitle(path: string): string {
+  function getTitle(routeId: number): string {
+    // return routes.find(v => v.path === path)?.title || ""
+    return routes[routeId].title || "No Title Found"
   }
 
   return {

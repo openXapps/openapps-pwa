@@ -1,22 +1,10 @@
-import type { LoaderFunctionArgs } from "react-router"
 import type { TRoute } from "@/types/route-types"
 
 // Loader functions
-import { appModuleLoader } from "@/lib/route-loaders"
-
-/**
- * Default loader function for routes that do not have a specific loader defined.
- * @param request - The request object from the loader function arguments.
- * @param params - The route parameters from the loader function arguments.
- * @returns A promise resolving to the loaded data.
- */
-function defaultLoader<T>(args: LoaderFunctionArgs): Promise<T> {
-  const requestUrl = new URL(args.request.url)
-  const path = requestUrl.pathname
-  const paramsString = JSON.stringify(args.params)
-  console.log(`Default loader for path: ${path} with params: ${paramsString}`)
-  return Promise.resolve([{ data: {} }] as T)
-}
+import {
+  defaultLoader,
+  appModuleLoader,
+} from "@/lib/route-loaders"
 
 /**
  * Route Id enums
@@ -45,7 +33,7 @@ export const routes: TRoute[] = [
     loader: appModuleLoader
   },
   {
-    path: "/user",
+    path: "/profile",
     title: "My User profile",
     loader: defaultLoader
   },

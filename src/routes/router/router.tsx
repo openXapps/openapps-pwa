@@ -23,6 +23,7 @@ import UserProfile from "@/routes/user/user-profile"
 
 // import useAuth from "@/hooks/useAuth"
 import { RouteId, routes } from "@/data/routes"
+import { RouteError } from "./route-error"
 
 export default function Router() {
   // const { getIsAuthorized, getIsAdmin } = useAuth()
@@ -34,11 +35,12 @@ export default function Router() {
     {
       path: routes[RouteId.HOME].path,
       element: <RootLayout />,
+      ErrorBoundary: RouteError,
       HydrateFallback: HydrateFallback,
       children: [
         {
           index: true,
-          element: <RootHome />,
+          element: <RootHome routeId={RouteId.HOME} />,
           loader: routes[RouteId.HOME].loader
         },
         {
@@ -51,14 +53,16 @@ export default function Router() {
             },
             {
               path: routes[RouteId.USER_SIGNUP].path,
-              element: <SignUpUser />
+              element: <SignUpUser />,
+              loader: routes[RouteId.USER_SIGNUP].loader
             },
             {
               path: routes[RouteId.USER_PROFILE].path,
-              element: <UserProfile />
+              element: <UserProfile />,
+              loader: routes[RouteId.USER_PROFILE].loader
             },
           ]
-        }
+        },
       ]
     }
   ])

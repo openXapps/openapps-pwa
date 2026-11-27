@@ -1,0 +1,6 @@
+# Existing Project
+
+pnpm dlx shadcn@latest apply --preset b7BYR8iSO
+
+# New Project
+pnpm dlx shadcn@latest init --preset b7BYR8iSO --template next

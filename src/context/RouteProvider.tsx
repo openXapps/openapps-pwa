@@ -2,9 +2,10 @@ import { createContext, useReducer } from "react"
 
 import RouteReducer from "@/context/RouteReducer"
 import type { TRouteContextState, TRouteContextType } from "@/types/route-context-types"
+import { RouteId } from "@/data/routes"
 
 const initRouteContextState: TRouteContextState = {
-  routeId: "home",
+  routeId: RouteId.HOME,
 }
 
 export const RouteProviderContext = createContext<TRouteContextType>({

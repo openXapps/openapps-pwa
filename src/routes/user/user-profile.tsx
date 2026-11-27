@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router'
+import { useLoaderData, useNavigate } from 'react-router'
 import { Controller, useForm } from "react-hook-form"
 import * as z from "zod"
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -51,10 +51,11 @@ const formSchema = z.object({
 
 export default function UserProfile() {
   const rrNavigate = useNavigate()
-  const { getInfo, setInfo, setEmail, setPassword, getUID, getIsAdmin } = useAuth()
+  const { setInfo, setEmail, setPassword } = useAuth()
   const [isBusy, setIsBusy] = useState(false)
   const [isBot, setIsBot] = useState(true)
-  const currentValues: TUserInfoType = getInfo()
+  // const currentValues: TUserInfoType = useLoaderData<TUserInfoType>()
+  const currentValues: TUserInfoType = []
   const [showPassword, setShowPassword] = useState(false)
   const profileForm = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),

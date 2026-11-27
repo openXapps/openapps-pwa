@@ -21,7 +21,7 @@ export default function AppBar() {
   const rrNavigate = useNavigate()
   const rrLocation = useLocation()
   const { routeContext, getTitle } = useRouteContext()
-  const { auth, signOutUser, getIsAuthorized, getIsAdmin, getInfo } = useAuth()
+  const { auth, signOutUser, getIsAuthorized, getIsAdmin, getInfo, getUID } = useAuth()
   const { setRouteId } = useRouteContext()
   const { theme, setTheme } = useTheme()
   const [isBusy, setIsBusy] = useState(false)
@@ -29,7 +29,8 @@ export default function AppBar() {
 
   useEffect(() => {
     // console.log(rrLocation.pathname)
-    setRouteId(rrLocation.pathname)
+    // setRouteId(rrLocation.pathname)
+    setRouteId(0)
 
     return () => { }
   }, [rrLocation.pathname])
@@ -78,7 +79,7 @@ export default function AppBar() {
                   <Button variant="outline"><span className="max-w-32 truncate">{getInfo().displayName}</span><span className="sr-only">open menu</span></Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-32">
-                  <DropdownMenuItem disabled={isBusy} onClick={() => rrNavigate("/user")}
+                  <DropdownMenuItem disabled={isBusy} onClick={() => rrNavigate("/profile")}
                   >View Profile<span className="sr-only">menu user profile</span></DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem disabled={!getIsAdmin() || isBusy} onClick={() => rrNavigate("/appmodules")}

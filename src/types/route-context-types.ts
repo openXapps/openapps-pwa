@@ -2,14 +2,14 @@
  * Route context state type.
  */
 export type TRouteContextState = {
-  routeId: string
+  routeId: number
 }
 
 /**
  * Route context payload.
  */
 export type TRoutePayload = {
-  routeId: string
+  routeId: number
 }
 
 /**
@@ -17,7 +17,7 @@ export type TRoutePayload = {
  */
 type TRouteReducerSetRoute = {
   type: "SET_ROUTE_ID"
-  payload: string
+  payload: number
 }
 
 /**
